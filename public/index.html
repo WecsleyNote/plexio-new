@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlexioKeeper — Configuração</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #16161a;
+      --border: #2a2a35;
+      --accent: #e5a00d;
+      --accent2: #cc7b19;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --success: #3ecf8e;
+      --error: #f04060;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(229,160,13,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+
+    .logo p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .step {
+      display: none;
+    }
+    .step.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      background: var(--accent);
+      color: #0d0d0f;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      margin-top: 0.75rem;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+
+    .pin-display {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .pin-code {
+      font-family: 'Space Mono', monospace;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+    }
+
+    .pin-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .server-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .server-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .server-item:hover { border-color: var(--accent); }
+    .server-item.selected { border-color: var(--accent); background: rgba(229,160,13,0.06); }
+
+    .server-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(229,160,13,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .server-name { font-weight: 600; font-size: 0.95rem; }
+    .server-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .owned-badge {
+      margin-left: auto;
+      background: rgba(62,207,142,0.1);
+      color: var(--success);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.7rem;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .install-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .install-url {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    .alert {
+      background: rgba(229,160,13,0.08);
+      border: 1px solid rgba(229,160,13,0.2);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .success-icon {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <h1>PlexioKeeper</h1>
+      <p>// plex → stremio sem cortes</p>
+    </div>
+
+    <div class="card">
+
+      <!-- PASSO 1: Login -->
+      <div class="step active" id="step-1">
+        <h2>Conectar ao Plex</h2>
+        <p class="subtitle">Vamos autenticar com sua conta Plex via PIN. Você será redirecionado para o site do Plex para autorizar.</p>
+        <div class="alert">
+          ⚡ Este addon usa <strong>Transient Token</strong> do Plex API para renovar a sessão automaticamente, evitando o corte na reprodução.
+        </div>
+        <button class="btn" id="btn-login" onclick="startLogin()">Entrar com Plex</button>
+      </div>
+
+      <!-- PASSO 2: PIN -->
+      <div class="step" id="step-2">
+        <h2>Autorize no Plex</h2>
+        <p class="subtitle">Uma janela do Plex será aberta. Insira o código abaixo ou autorize automaticamente e volte aqui.</p>
+        <div class="pin-display">
+          <div class="pin-code" id="pin-code">----</div>
+          <div class="pin-label">código de autorização</div>
+        </div>
+        <div class="status">
+          <div class="status-dot"></div>
+          <span>Aguardando autorização...</span>
+        </div>
+        <hr class="divider">
+        <button class="btn btn-outline" onclick="openPlexAuth()">Abrir Plex para autorizar</button>
+      </div>
+
+      <!-- PASSO 3: Escolher servidor -->
+      <div class="step" id="step-3">
+        <h2>Escolha o servidor</h2>
+        <p class="subtitle">Selecione o servidor Plex que deseja usar no Stremio.</p>
+        <div class="server-list" id="server-list"></div>
+        <button class="btn" id="btn-select-server" disabled onclick="selectServer()">Continuar</button>
+      </div>
+
+      <!-- PASSO 4: Instalar -->
+      <div class="step" id="step-4">
+        <div class="success-icon">🎉</div>
+        <h2>Pronto para instalar!</h2>
+        <p class="subtitle">Clique no botão abaixo para instalar o addon diretamente no Stremio.</p>
+        <div class="install-box">
+          <div class="install-url" id="manifest-url"></div>
+        </div>
+        <button class="btn" id="btn-install" onclick="installAddon()">Instalar no Stremio</button>
+        <button class="btn btn-outline" onclick="copyManifest()">Copiar URL do Manifest</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let currentPin = null;
+    let currentSession = null;
+    let selectedServerIndex = null;
+    let pollInterval = null;
+    let authWindow = null;
+
+    function showStep(n) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById(`step-${n}`).classList.add('active');
+    }
+
+    async function startLogin() {
+      const btn = document.getElementById('btn-login');
+      btn.disabled = true;
+      btn.textContent = 'Gerando PIN...';
+
+      try {
+        const res = await fetch('/auth/pin', { method: 'POST' });
+        const data = await res.json();
+        currentPin = data;
+
+        document.getElementById('pin-code').textContent = data.code.toUpperCase();
+        showStep(2);
+
+        // Abre o Plex automaticamente
+        authWindow = window.open(data.authUrl, '_blank');
+
+        // Começa a verificar o PIN
+        pollInterval = setInterval(checkPin, 2000);
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = 'Entrar com Plex';
+        alert('Erro ao gerar PIN. Tente novamente.');
+      }
+    }
+
+    function openPlexAuth() {
+      if (currentPin) {
+        window.open(currentPin.authUrl, '_blank');
+      }
+    }
+
+    async function checkPin() {
+      if (!currentPin) return;
+      try {
+        const res = await fetch(`/auth/pin/${currentPin.pinId}`);
+        const data = await res.json();
+
+        if (data.authorized) {
+          clearInterval(pollInterval);
+          currentSession = data;
+          renderServers(data.servers);
+          showStep(3);
+        }
+      } catch (e) {
+        console.error('Erro ao verificar PIN:', e);
+      }
+    }
+
+    function renderServers(servers) {
+      const list = document.getElementById('server-list');
+      list.innerHTML = '';
+
+      servers.forEach((server, idx) => {
+        const item = document.createElement('div');
+        item.className = 'server-item';
+        item.onclick = () => selectServerItem(idx, item);
+        item.innerHTML = `
+          <div class="server-icon">🖥️</div>
+          <div>
+            <div class="server-name">${server.name}</div>
+            <div class="server-badge">${server.url || 'via relay'}</div>
+          </div>
+          ${server.owned ? '<span class="owned-badge">meu servidor</span>' : ''}
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function selectServerItem(idx, el) {
+      document.querySelectorAll('.server-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedServerIndex = idx;
+      document.getElementById('btn-select-server').disabled = false;
+    }
+
+    async function selectServer() {
+      if (selectedServerIndex === null || !currentSession) return;
+
+      try {
+        const res = await fetch(`/configure/${currentSession.sessionId}/${selectedServerIndex}/install`);
+        const data = await res.json();
+
+        document.getElementById('manifest-url').textContent = data.manifestUrl;
+        document.getElementById('btn-install').dataset.url = data.stremioUrl;
+        showStep(4);
+      } catch (e) {
+        alert('Erro ao gerar URL de instalação. Tente novamente.');
+      }
+    }
+
+    function installAddon() {
+      const url = document.getElementById('btn-install').dataset.url;
+      if (url) window.location.href = url;
+    }
+
+    function copyManifest() {
+      const url = document.getElementById('manifest-url').textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = document.querySelector('.btn-outline');
+        btn.textContent = '✅ Copiado!';
+        setTimeout(() => btn.textContent = 'Copiar URL do Manifest', 2000);
+      });
+    }
+  </script>
+</body>
+</html>

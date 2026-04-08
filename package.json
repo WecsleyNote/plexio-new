@@ -1,0 +1,18 @@
+{
+  "name": "plexio-final",
+  "version": "2.0.0",
+  "description": "Stremio addon para Plex — reconhecimento preciso + sem interrupções",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "axios": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
